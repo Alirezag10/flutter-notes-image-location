@@ -249,6 +249,7 @@ class _AddEditNoteScreenState extends State<AddEditNoteScreen> {
                   children: [
                     TextFormField(
                       controller: _title,
+                      enabled: !_busy,
                       validator: validateTitle,
                       maxLength: 160,
                       textInputAction: TextInputAction.next,
@@ -260,6 +261,7 @@ class _AddEditNoteScreenState extends State<AddEditNoteScreen> {
                     const SizedBox(height: 16),
                     TextFormField(
                       controller: _body,
+                      enabled: !_busy,
                       minLines: 5,
                       maxLines: null,
                       decoration: const InputDecoration(

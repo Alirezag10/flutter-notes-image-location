@@ -29,7 +29,7 @@ class NoteImage extends StatelessWidget {
           children: [
             Icon(Icons.broken_image_outlined),
             SizedBox(width: 8),
-            Text('فایل تصویر در دسترس نیست'),
+            Flexible(child: Text('فایل تصویر در دسترس نیست')),
           ],
         ),
       ),

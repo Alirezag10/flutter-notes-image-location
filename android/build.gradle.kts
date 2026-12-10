@@ -11,8 +11,23 @@ allprojects {
     }
 
     repositories {
-        google()
-        mavenCentral()
+        // Optional mirror for networks where Google Maven is unreachable.
+        providers.gradleProperty("googleMavenMirror").orNull?.let { mirror ->
+            maven {
+                url = uri(mirror)
+                content {
+                    includeGroupByRegex("androidx\\..*")
+                    includeGroupByRegex("com\\.android.*")
+                    includeGroupByRegex("com\\.google.*")
+                }
+            }
+        }
+        google {
+            content { excludeGroup("io.flutter") }
+        }
+        mavenCentral {
+            content { excludeGroup("io.flutter") }
+        }
     }
 }
 

@@ -164,107 +164,128 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 760),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'هر یادداشت، یک خاطره',
-                      style: Theme.of(context).textTheme.headlineMedium
-                          ?.copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'متن، عکس و مکان؛ همراه شما و روی دستگاه شما.',
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-                    TextField(
-                      controller: _search,
-                      onChanged: (_) => _load(),
-                      decoration: InputDecoration(
-                        hintText: 'جست‌وجو در عنوان و متن',
-                        prefixIcon: const Icon(Icons.search),
-                        suffixIcon: IconButton(
-                          tooltip: 'پاک کردن جست‌وجو',
-                          onPressed: () {
-                            _search.clear();
-                            _load();
-                          },
-                          icon: const Icon(Icons.close),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Row(
+          child: RefreshIndicator(
+            onRefresh: _load,
+            child: CustomScrollView(
+              key: const PageStorageKey('notes-list'),
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(24, 16, 24, 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${_notes.length} یادداشت',
-                          style: Theme.of(context).textTheme.labelLarge,
+                          'هر یادداشت، یک خاطره',
+                          style: Theme.of(context).textTheme.headlineMedium
+                              ?.copyWith(fontWeight: FontWeight.bold),
                         ),
-                        const Spacer(),
-                        TextButton.icon(
-                          onPressed: () {
-                            _newest = !_newest;
-                            _load();
-                          },
-                          icon: const Icon(Icons.swap_vert),
-                          label: Text(
-                            _newest ? 'جدیدترین ابتدا' : 'قدیمی‌ترین ابتدا',
+                        const SizedBox(height: 8),
+                        Text(
+                          'متن، عکس و مکان؛ همراه شما و روی دستگاه شما.',
+                          style: TextStyle(
+                            color: Theme.of(context)
+                                .colorScheme
+                                .onSurfaceVariant,
                           ),
                         ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: (_loading || _initializing)
-                    ? const Center(child: CircularProgressIndicator())
-                    : _error != null
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
+                        const SizedBox(height: 24),
+                        TextField(
+                          controller: _search,
+                          onChanged: (_) => _load(),
+                          decoration: InputDecoration(
+                            hintText: 'جست‌وجو در عنوان و متن',
+                            prefixIcon: const Icon(Icons.search),
+                            suffixIcon: IconButton(
+                              tooltip: 'پاک کردن جست‌وجو',
+                              onPressed: () {
+                                _search.clear();
+                                _load();
+                              },
+                              icon: const Icon(Icons.close),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 8,
                             children: [
-                              Text(_error!),
-                              const SizedBox(height: 16),
-                              FilledButton(
-                                onPressed: _load,
-                                child: const Text('تلاش مجدد'),
+                              Text(
+                                '${_notes.length} یادداشت',
+                                style: Theme.of(context).textTheme.labelLarge,
+                              ),
+                              TextButton.icon(
+                                onPressed: () {
+                                  _newest = !_newest;
+                                  _load();
+                                },
+                                icon: const Icon(Icons.swap_vert),
+                                label: Text(
+                                  _newest
+                                      ? 'جدیدترین ابتدا'
+                                      : 'قدیمی‌ترین ابتدا',
+                                ),
                               ),
                             ],
                           ),
                         ),
-                      )
-                    : _notes.isEmpty
-                    ? EmptyState(
-                        searching: _search.text.trim().isNotEmpty,
-                        onCreate: () => _edit(),
-                      )
-                    : RefreshIndicator(
-                        onRefresh: _load,
-                        child: ListView.separated(
-                          physics: const AlwaysScrollableScrollPhysics(),
-                          padding: const EdgeInsets.fromLTRB(24, 8, 24, 104),
-                          itemCount: _notes.length,
-                          separatorBuilder: (_, index) =>
-                              const SizedBox(height: 16),
-                          itemBuilder: (_, index) => NoteCard(
-                            note: _notes[index],
-                            onTap: () => _details(_notes[index]),
-                          ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (_loading || _initializing)
+                  const SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                else if (_error != null)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(_error!),
+                            const SizedBox(height: 16),
+                            FilledButton(
+                              onPressed: _load,
+                              child: const Text('تلاش مجدد'),
+                            ),
+                          ],
                         ),
                       ),
-              ),
-            ],
+                    ),
+                  )
+                else if (_notes.isEmpty)
+                  SliverFillRemaining(
+                    hasScrollBody: false,
+                    child: EmptyState(
+                      searching: _search.text.trim().isNotEmpty,
+                      onCreate: () => _edit(),
+                    ),
+                  )
+                else
+                  SliverPadding(
+                    padding: const EdgeInsets.fromLTRB(24, 8, 24, 104),
+                    sliver: SliverList.separated(
+                      itemCount: _notes.length,
+                      separatorBuilder: (_, index) =>
+                          const SizedBox(height: 16),
+                      itemBuilder: (_, index) => NoteCard(
+                        note: _notes[index],
+                        onTap: () => _details(_notes[index]),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
