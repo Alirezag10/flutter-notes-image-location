@@ -1,5 +1,7 @@
 # Notes App with Image and Location
 
+[Public repository](https://github.com/Alirezag10/flutter-notes-image-location) · [Download v1.0.0 APK](https://github.com/Alirezag10/flutter-notes-image-location/releases/tag/v1.0.0)
+
 A complete offline Android notes application for a university Flutter project. Persian RTL interface, Material Design 3, navy/blue color scheme and system/light/dark modes.
 
 ## Features
