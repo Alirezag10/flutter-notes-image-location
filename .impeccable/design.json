@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T11:49:12Z",
+  "title": "Design System: Notes with Image and Location",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "card-flat",
+        "value": "0dp",
+        "purpose": "Native Material card tonal surface, no custom shadow"
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "content-max",
+        "value": "760dp"
+      }
+    ],
+    "evidence": {
+      "mode": "source-only",
+      "nativeVisualVerification": false,
+      "sources": [
+        "lib/theme/app_theme.dart",
+        "lib/main.dart",
+        "lib/screens/home_screen.dart",
+        "lib/screens/add_edit_note_screen.dart",
+        "lib/screens/note_details_screen.dart",
+        "lib/widgets/note_card.dart",
+        "lib/widgets/note_image.dart"
+      ],
+      "componentPreviewPolicy": "Native Flutter widgets: no HTML/CSS approximations."
+    }
+  },
+  "components": [],
+  "narrative": {
+    "northStar": "A quiet place for a remembered moment",
+    "overview": "Flutter Material 3 governs navigation, controls, typography and motion on Android. The user's pinned direction is navy, light blue and white; the implementation derives light and dark scheme roles from a single blue seed rather than fixing those three colors. Persian content reads right to left; measured coordinates read left to right. This document records the source implementation; native screenshots are unavailable in this environment.",
+    "rules": [
+      {
+        "section": "colors",
+        "name": "Semantic Color",
+        "body": "Resolve screen colors from the active scheme so the dark theme has its own contrast roles."
+      },
+      {
+        "section": "layout",
+        "name": "One Scroll",
+        "body": "The home header scrolls with the results so search remains usable in short viewports."
+      }
+    ],
+    "dos": [
+      "Do use Material icons with accessible action tooltips.",
+      "Do keep image and location optional.",
+      "Do place latitude and longitude in an LTR text block."
+    ],
+    "donts": [
+      "Don't replace native system Back behavior with an unrelated navigation model.",
+      "Don't imply that mock widget rendering proves camera or GPS behavior."
+    ]
+  }
+}
